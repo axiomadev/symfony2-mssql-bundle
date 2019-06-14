@@ -1,0 +1,34 @@
+services:
+    axioma_mssql.init_connect.event_listener.connection:
+        class: Axioma\MssqlBundle\InitConnect\EventListener\ConnectionListener
+        tags:
+            - { name: 'doctrine.event_listener', event: 'postConnect' }
+
+    axioma_mssql.cascade_by_trigger.event_listener.schema_commands:
+        class: Axioma\MssqlBundle\CascadeByTrigger\EventListener\SchemaCommandsListener
+        arguments:
+            - '@axioma_mssql.cascade_by_trigger.service'
+        tags:
+            - { name: kernel.event_subscriber }
+
+    axioma_mssql.stored_routines.event_listener.schema_commands:
+        class: Axioma\MssqlBundle\StoredRoutines\EventListener\SchemaCommandsListener
+        arguments:
+            - '@doctrine.orm.entity_manager'
+        tags:
+            - { name: kernel.event_subscriber }
+
+    axioma_mssql.cascade_by_trigger.event_listener.load_class_metadata:
+        class: Axioma\MssqlBundle\CascadeByTrigger\EventListener\LoadClassMetadataListener
+        arguments:
+            - '@annotations.reader'
+        tags:
+            - { name: 'doctrine.event_listener', event: 'loadClassMetadata', connection: default }
+
+    axioma_mssql.cascade_by_trigger.service:
+        class: Axioma\MssqlBundle\CascadeByTrigger\CascadeByTriggerService
+        arguments:
+            - '@annotations.reader'
+            - '@doctrine.orm.entity_manager'
+            - '@axioma_mssql.cascade_by_trigger.event_listener.load_class_metadata'
+            - '@?security.acl.dbal.schema'

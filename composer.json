@@ -1,0 +1,33 @@
+{
+    "name": "axioma/mssql-bundle",
+    "type": "symfony-bundle",
+    "description": "Main feature for MSSQL",
+    "keywords": ["mssql", "bundle"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Denis Mikhinev",
+            "email": "d.mikhinev@axioma.lv"
+        }
+    ],
+    "autoload": {
+        "psr-4": { "Axioma\\MssqlBundle\\": "" },
+        "exclude-from-classmap": [
+            "/Tests/"
+        ]
+    },
+    "require": {
+        "symfony/dependency-injection": ">=2.7",
+        "doctrine/orm": "~2.2,>=2.2.3",
+        "doctrine/dbal": "^2.4",
+        "doctrine/doctrine-bundle": "^1.4",
+        "doctrine/annotations": "^1.2",
+
+    },
+    "minimum-stability": "dev",
+    "extra": {
+        "branch-alias": {
+            "dev-master": "1.0.x-dev"
+        }
+    }
+}
