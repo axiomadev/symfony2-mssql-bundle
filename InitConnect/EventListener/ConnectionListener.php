@@ -2,6 +2,7 @@
 
 namespace Axioma\MssqlBundle\InitConnect\EventListener;
 
+use Doctrine\DBAL\Connections\MasterSlaveConnection;
 use Doctrine\DBAL\Event\ConnectionEventArgs;
 
 /**
@@ -19,11 +20,13 @@ class ConnectionListener
     {
         $con = $args->getConnection();
 
-        $sql = <<<init
+        if (!($con instanceof MasterSlaveConnection) || $con->isConnectedToMaster()) {
+            $sql = <<<init
             SET LOCK_TIMEOUT 10000;
             SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 init;
 
-        $con->exec($sql);
+            $con->exec($sql);
+        }
     }
 }
