@@ -20,7 +20,7 @@ class MSSQLCompilerPass implements CompilerPassInterface
             $container->setParameter('security.acl.dbal.schema.class', Schema::class);
             $container->setParameter('security.acl.dbal.schema_listener.class', AclSchemaListener::class);
 
-            $container->getDefinition('security.acl.dbal.schema')->setClass($container->getParameter('security.acl.dbal.schema.class'));
+            $container->getDefinition('security.acl.dbal.schema')->setClass($container->getParameter('security.acl.dbal.schema.class'))->setLazy(true);
             $container->getDefinition('security.acl.dbal.schema_listener')->setClass($container->getParameter('security.acl.dbal.schema_listener.class'));
             $container->getDefinition(InitAclCommand::class)->setClass(\Axioma\MssqlBundle\Security\Acl\Command\InitAclCommand::class);
         }
