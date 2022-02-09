@@ -5,6 +5,7 @@ namespace Axioma\MssqlBundle\CascadeByTrigger;
 use Axioma\MssqlBundle\CascadeByTrigger\EventListener\LoadClassMetadataListener;
 use Axioma\MssqlBundle\Security\Acl\Dbal\Schema;
 use Doctrine\Common\Annotations\AnnotationReader;
+use Doctrine\DBAL\DBALException;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Axioma\MssqlBundle\CascadeByTrigger\Annotation\CascadeByTrigger as CascadeByTriggerAnnotation;
@@ -96,7 +97,11 @@ class CascadeByTriggerService
 
             foreach ($sqlQueries as $sql) {
                 $query = $this->em->getConnection()->prepare($sql);
+                try {
                 $query->execute();
+                } catch (DBALException $e) {
+                    echo 'Exception! when trying to run SQL ' . $sql . ' exception '.$e->getMessage(). ' was met';
+                }
             }
 
             $this->em->getConnection()->commit();
@@ -295,7 +300,8 @@ class CascadeByTriggerService
 
         return sprintf(
             implode(PHP_EOL, [
-                'CREATE TRIGGER %s',
+                "IF (OBJECT_ID('%s', 'U') IS NOT NULL) EXEC (",
+                "'CREATE TRIGGER %s",
                 '    ON %s',
                 '    INSTEAD OF DELETE',
                 'AS',
@@ -304,8 +310,9 @@ class CascadeByTriggerService
                 '    %s',
                 '    %s',
                 '    %s',
-                'END',
+                "END')",
             ]),
+            $triggerName,
             $triggerName,
             $tableName,
             implode(PHP_EOL, $assocDeletions),
