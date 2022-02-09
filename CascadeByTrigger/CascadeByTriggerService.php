@@ -97,11 +97,7 @@ class CascadeByTriggerService
 
             foreach ($sqlQueries as $sql) {
                 $query = $this->em->getConnection()->prepare($sql);
-                try {
                 $query->execute();
-                } catch (DBALException $e) {
-                    echo 'Exception! when trying to run SQL ' . $sql . ' exception '.$e->getMessage(). ' was met';
-                }
             }
 
             $this->em->getConnection()->commit();
