@@ -26,6 +26,7 @@ services:
             - { name: 'doctrine.event_listener', event: 'loadClassMetadata', connection: default }
 
     axioma_mssql.cascade_by_trigger.service:
+        public: true
         class: Axioma\MssqlBundle\CascadeByTrigger\CascadeByTriggerService
         arguments:
             - '@annotations.reader'
