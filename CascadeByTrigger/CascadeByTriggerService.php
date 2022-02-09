@@ -308,7 +308,7 @@ class CascadeByTriggerService
                 '    %s',
                 "END')",
             ]),
-            $triggerName,
+            $tableName,
             $triggerName,
             $tableName,
             implode(PHP_EOL, $assocDeletions),
